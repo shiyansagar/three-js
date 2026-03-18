@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Office</title>
+  <meta name="description" content="Interactive 3D portfolio — explore my projects in an office scene." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,700,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+  <!-- ─── LOADING SCREEN ─── -->
+  <div id="loading-screen">
+    <div class="loader-container">
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <p class="loader-percent" id="loaderPercent">0%</p>
+    </div>
+  </div>
+
+  <!-- ─── WRAPPER TO ALLOW CANVAS TO SCROLL UP AT THE END ─── -->
+  <div class="content-wrapper">
+    <!-- ─── FIXED 3D CANVAS BACKGROUND ─── -->
+    <canvas class="webgl" id="three-canvas"></canvas>
+
+    <!-- ─── FOREGROUND SCROLLABLE SECTIONS ─── -->
+    <main class="scroll-container">
+
+      <!-- Section 0: Overview (cam_start) -->
+      <section class="section section-hero" id="section-0">
+        <!-- Main Hero Window -->
+        <div class="vintage-window hero-window">
+          <div class="window-titlebar">
+            <span>Project_Severance.exe</span>
+            <div class="window-controls"><span>_</span><span>□</span><span>×</span></div>
+          </div>
+          <div class="window-body">
+            <div class="hero-content">
+              <h1>SEVERANCE</h1>
+              <p class="subtitle">An experimental Website created by three.js and gsap using Blender and Antigravity</p>
+            </div>
+            <div class="hero-actions">
+              <button class="win-btn">OK</button>
+              <button class="win-btn">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smaller Side Decorations -->
+        <div class="vintage-window window-left small">
+          <div class="window-titlebar"><span>Sys.cfg</span></div>
+          <div class="window-body">
+            <p>1994.v1</p>
+          </div>
+        </div>
+
+        <div class="vintage-window window-right small">
+          <div class="window-titlebar"><span>Logs</span></div>
+          <div class="window-body">
+            <p>> ACTIVE</p>
+          </div>
+        </div>
+        <!-- Scroll hint -->
+        <div id="scroll-hint">
+          <span>SCROLL DOWN</span>
+          <!-- <div class="scroll-arrow"></div> -->
+        </div>
+      </section>
+
+      <!-- Section 1: Transition space to trigger scroll scrub -->
+      <section class="section section-spacer" id="section-1">
+        <!-- Empty space to allow scrolling -->
+      </section>
+
+      <!-- Section 2: More Content (Footer floats midway during zoom) -->
+      <!-- <section class="section section-footer" id="section-2">
+        <h2>Let's build something.</h2>
+        <a href="mailto:hello@example.com" class="contact-btn">CONTACT</a>
+      </section> -->
+
+      <!-- Section 3: Monitor Close-Up (cam_monitor) -->
+      <section class="section section-monitor" id="section-3">
+      </section>
+
+      <!-- Section 4: Hold Space (Allows time to click links) -->
+      <section class="section section-hold" id="section-4">
+        <!-- Monitor Overlay: project links appear when camera reaches monitor -->
+        <div id="monitor-overlay" class="monitor-projects-clean" aria-label="Projects">
+          <div class="monitor-icons">
+            <a href="https://sagemsfch.vercel.app/" class="win-icon" id="proj-web" target="_blank" rel="noopener">
+              <img src="comp 1.png" alt="Web Projects icon" />
+              <span>Web</span>
+            </a>
+            <a href="https://www.behance.net/sagarshiyan1" class="win-icon" id="proj-design" target="_blank"
+              rel="noopener">
+              <img src="bin.png" alt="Design Projects icon" />
+              <span>Design</span>
+            </a>
+            <a href="https://github.com/shiyansagar" class="win-icon" id="proj-code" target="_blank" rel="noopener">
+              <img src="fold 1.png" alt="Code Projects icon" />
+              <span>Code</span>
+            </a>
+            <a href="#" class="win-icon" id="proj-game" target="_blank" rel="noopener">
+              <img src="folder 1.png" alt="Game Projects icon" />
+              <span>Games</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── STANDARD FOOTER ─── -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <h2 class="footer-title">Let's work together.</h2>
+      <a href="mailto:hello@example.com" class="footer-btn">hello@sagarfc.com</a>
+      <div class="footer-socials">
+        <a href="#" class="social-link">Twitter</a>
+        <a href="#" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">GitHub</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Sagar FC. Built with Three.js &amp; GSAP.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

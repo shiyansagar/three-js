@@ -1,0 +1,549 @@
+/* ═══════════════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cyan: #ffffff;
+  --cyan-dim: #ffffff;
+  --dark: #08090d;
+  --font-pixel: 'Press Start 2P', cursive;
+  --font-crt: 'Press Start 2P', cursive;
+  --font-satoshi: 'Satoshi', sans-serif;
+  --glow: 0 0 12px rgba(0, 245, 255, 0.3), 0 0 28px rgba(0, 245, 255, 0.1);
+}
+
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.fade-in {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--dark);
+  color: #e0e0e0;
+  font-family: var(--font-crt);
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════
+   WEBGL CANVAS (STICKY BACKGROUND)
+═══════════════════════════════════════════════════ */
+.content-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.webgl {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  /* Stays in viewport until bottom of .content-wrapper is reached */
+}
+
+/* ═══════════════════════════════════════════════════
+   FOREGROUND SCROLL SECTIONS
+═══════════════════════════════════════════════════ */
+.scroll-container {
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  margin-top: -100vh;
+  /* Pulls the scrolling content back up over the sticky canvas */
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  /* Add subtle background gradients if you want sections legible over complex 3D */
+  /* background: linear-gradient(to bottom, rgba(8,9,13,0.8), transparent 20%, transparent 80%, rgba(8,9,13,0.8)); */
+}
+
+/* Spacer section for pure scrolling the camera without reading text */
+.section-spacer {
+  pointer-events: none;
+}
+
+/* Hero Section */
+.section-hero {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1rem;
+  /* Tight corner placement */
+}
+
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-start;
+}
+
+.hero-content h1 {
+  font-family: var(--font-pixel);
+  font-size: clamp(18px, 4vw, 32px);
+  /* Slightly smaller to fit better */
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  opacity: 0;
+  /* Animated by GSAP */
+  transform: translateY(20px);
+}
+
+.hero-content .subtitle {
+  font-family: var(--font-pixel);
+  /* Using pixel font for consistency */
+  font-size: clamp(10px, 1.2vw, 12px);
+  color: #333;
+  letter-spacing: 0.5px;
+  max-width: 440px;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  text-align: left;
+  /* Align to left to match the corner placement */
+}
+
+
+/* ═══════════════════════════════════════════════════
+   VINTAGE WINDOWS
+   (Windows 95/98 Aesthetic)
+═══════════════════════════════════════════════════ */
+.vintage-window {
+  position: absolute;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  padding: 2px;
+  box-shadow: 1px 1px 0px 1px #000000;
+  z-index: 5;
+  width: 180px;
+  font-family: var(--font-crt);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: windowFadeIn 1s 1.5s forwards ease-out;
+}
+
+.hero-window {
+  width: min(550px, 95vw);
+  position: relative;
+  /* Change to relative for better centering in flex container */
+  top: auto;
+  left: auto;
+  z-index: 20;
+}
+
+
+.vintage-window.small {
+  width: 120px;
+}
+
+.window-left.small {
+  top: 26%;
+  left: 0.9%;
+}
+
+.window-right.small {
+  bottom: 20%;
+  right: 5%;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.win-btn {
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+  padding: 4px 16px;
+  font-family: var(--font-crt);
+  font-size: 11px;
+  box-shadow: 0.5px 0.5px 0px 0.5px #000;
+  cursor: pointer;
+}
+
+.win-btn:active {
+  border-color: #808080 #fff #fff #808080;
+  box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.5);
+  padding: 5px 15px 3px 17px;
+}
+
+
+.window-titlebar {
+  background: #000080;
+  color: white;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+  user-select: none;
+}
+
+.window-controls span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: #c0c0c0;
+  color: #000;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+  text-align: center;
+  line-height: 12px;
+  margin-left: 2px;
+  font-size: 10px;
+  box-shadow: 0.5px 0.5px 0px 0.5px #000;
+}
+
+.window-body {
+  padding: 10px;
+  border: 1px inset #fff;
+  background: #fff;
+  color: #000;
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@keyframes windowFadeIn {
+  to {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Content adjustment for windows around it */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Scroll Hint */
+#scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  opacity: 0;
+  animation: fadeInUp 1s 2s forwards;
+  transition: opacity 0.5s ease;
+}
+
+.scroll-arrow {
+  width: 16px;
+  height: 16px;
+  border-right: 3px solid var(--cyan);
+  border-bottom: 3px solid var(--cyan);
+  transform: rotate(45deg);
+  animation: scrollBounce 1.5s ease-in-out infinite;
+  box-shadow: 3px 3px 12px var(--cyan);
+}
+
+@keyframes scrollBounce {
+
+  0%,
+  100% {
+    transform: rotate(45deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(45deg) translateY(8px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Footer Section */
+.section-footer {
+  background: linear-gradient(to top, rgba(8, 9, 13, 1) 0%, rgba(8, 9, 13, 0.2) 100%);
+}
+
+.section-footer h2 {
+  font-family: var(--font-pixel);
+  font-size: clamp(20px, 4vw, 40px);
+  color: #fff;
+  margin-bottom: 2rem;
+}
+
+.contact-btn {
+  font-family: var(--font-crt);
+  font-size: 24px;
+  color: var(--dark);
+  background: var(--cyan);
+  padding: 12px 32px;
+  text-decoration: none;
+  font-weight: bold;
+  border: 4px solid var(--cyan);
+  box-shadow: var(--glow);
+  transition: all 0.2s;
+}
+
+.contact-btn:hover {
+  background: transparent;
+  color: var(--cyan);
+}
+
+/* ═══════════════════════════════════════════════════
+   MONITOR OVERLAY CARD (Windows Style)
+═══════════════════════════════════════════════════ */
+.monitor-projects-clean {
+  position: absolute;
+  top: 25%;
+  /* Adjust these percentages to move the block around the screen perfectly */
+  left: 27%;
+  /* Visually matches your placement in the screen */
+  z-index: 100;
+  pointer-events: none;
+}
+
+.monitor-icons {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 20px 48px;
+  /* 20px vertical gap, 48px horizontal gap */
+  justify-content: center;
+}
+
+.win-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  text-decoration: none;
+  color: #e0f8ff;
+  border-radius: 2px;
+  transition: background 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  will-change: transform, opacity;
+}
+
+.win-icon:hover {
+  transform: scale(1.1);
+}
+
+.win-icon:active {
+  transform: translateY(0);
+}
+
+.win-icon img {
+  width: 70px;
+  height: 70px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px var(--cyan));
+}
+
+.win-icon span {
+  font-family: var(--font-crt);
+  font-size: 14px;
+  text-align: center;
+  color: #5e5e5e;
+  text-shadow: 0 0 6px #00000066;
+  white-space: nowrap;
+}
+
+.monitor-hint {
+  text-align: center;
+  padding: 0 0 14px;
+  font-family: var(--font-crt);
+  font-size: 14px;
+  color: var(--cyan);
+  opacity: 0.5;
+  letter-spacing: 2px;
+  animation: blink 1.5s step-start infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   LOADING SCREEN (Minimal Bar)
+═══════════════════════════════════════════════════ */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loader-bar-track {
+  width: min(300px, 60vw);
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cyan);
+  transition: width 0.15s ease;
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.loader-percent {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════
+   SITE FOOTER (Below 3D Scene)
+═══════════════════════════════════════════════════ */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 70vh;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgb(255, 255, 255) 40%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem 2rem;
+}
+
+.footer-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(24px, 5vw, 42px);
+  color: #010101;
+}
+
+.footer-btn {
+  font-family: var(--font-crt);
+  font-size: 24px;
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.footer-btn:hover {
+  text-shadow: var(--glow);
+  border-bottom: 2px solid var(--cyan);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.social-link {
+  font-family: var(--font-crt);
+  font-size: 16px;
+  color: #007489;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.2s;
+}
+
+.social-link:hover {
+  color: var(--cyan);
+}
+
+.footer-copy {
+  font-family: var(--font-crt);
+  font-size: 12px;
+  color: #444;
+  margin-top: 40px;
+  letter-spacing: 1px;
+}
